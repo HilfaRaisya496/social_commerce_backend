@@ -10,6 +10,8 @@ use App\Models\Transaction;
 use App\Models\Voucher;
 use Illuminate\Support\Facades\DB;
 use Exception;
+use Midtrans\Config;
+use Midtrans\Snap;
 
 class CheckoutService
 {
@@ -132,9 +134,33 @@ class CheckoutService
             // Buat Transaksi Pembayaran
             Transaction::create([
                 'order_id' => $order->id,
-                'payment_method' => 'Transfer Bank',
+                'payment_method' => 'Midtrans',
                 'payment_status' => 'pending'
             ]);
+
+            // Konfigurasi Midtrans
+            Config::$serverKey = config('midtrans.server_key');
+            Config::$isProduction = config('midtrans.is_production');
+            Config::$isSanitized = config('midtrans.is_sanitized');
+            Config::$is3ds = config('midtrans.is_3ds');
+
+            $buyer = $order->buyer;
+
+            $params = [
+                'transaction_details' => [
+                    'order_id' => 'ORDER-' . $order->id,
+                    'gross_amount' => $order->final_price,
+                ],
+                'customer_details' => [
+                    'first_name' => $buyer->name,
+                    'email' => $buyer->email,
+                ],
+            ];
+
+            $snapToken = Snap::getSnapToken($params);
+            
+            $order->snap_token = $snapToken;
+            $order->save();
 
             // Hapus Item dari Keranjang
             foreach ($itemsToProcess as $item) {
