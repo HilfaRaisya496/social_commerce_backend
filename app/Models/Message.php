@@ -17,6 +17,13 @@ class Message extends Model
         'is_edited'
     ];
 
+    protected $casts = [
+        'is_edited' => 'boolean',
+        'is_read' => 'boolean',
+        'sender_id' => 'integer',
+        'receiver_id' => 'integer'
+    ];
+
     public function sender()
     {
         return $this->belongsTo(User::class, 'sender_id');
