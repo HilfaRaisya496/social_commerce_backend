@@ -39,7 +39,8 @@ class MidtransWebhookController extends Controller
         $fraudStatus = $payload['fraud_status'] ?? null;
 
         // Parse internal order ID
-        $internalOrderId = str_replace('ORDER-', '', $orderId);
+        $parts = explode('-', $orderId);
+        $internalOrderId = count($parts) > 1 ? $parts[1] : str_replace('ORDER-', '', $orderId);
         $order = Order::find($internalOrderId);
 
         if (!$order) {

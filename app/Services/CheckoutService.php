@@ -148,7 +148,7 @@ class CheckoutService
 
             $params = [
                 'transaction_details' => [
-                    'order_id' => 'ORDER-' . $order->id,
+                    'order_id' => 'ORDER-' . $order->id . '-' . time(),
                     'gross_amount' => $order->final_price,
                 ],
                 'customer_details' => [
