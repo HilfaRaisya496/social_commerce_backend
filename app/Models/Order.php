@@ -17,6 +17,7 @@ class Order extends Model
         'discount_amount',
         'final_price',
         'status',
+        'snap_token',
         'shipping_address'
     ];
 
