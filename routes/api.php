@@ -37,9 +37,6 @@ Route::get('/products/{id}', [ProductController::class, 'show']);
 Route::get('/products/{productId}/reviews', [ReviewController::class, 'productReviews']);
 Route::get('/categories', [CategoryController::class, 'index']);
 
-// MIDTRANS WEBHOOK
-Route::post('/webhook/midtrans', [\App\Http\Controllers\Api\MidtransWebhookController::class, 'handle']);
-
 Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/user', function (Request $request) {
