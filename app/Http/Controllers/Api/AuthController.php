@@ -129,14 +129,12 @@ class AuthController extends Controller
             'email' => 'required|email|unique:users,email,' . $request->user()->id,
             'password' => 'nullable|min:6|confirmed',
             'phone' => 'nullable|string|max:20',
-            'address' => 'nullable|string|max:500',
         ]);
 
         $user = $request->user();
         $user->name = $request->name;
         $user->email = $request->email;
         $user->phone = $request->phone;
-        $user->address = $request->address;
 
         if ($request->filled('password')) {
             $user->password = bcrypt($request->password);

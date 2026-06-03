@@ -22,7 +22,6 @@ class User extends Authenticatable
         'email',
         'password',
         'phone',
-        'address',
         'role',
         'profile_image',
         'google_id'
@@ -38,7 +37,7 @@ class User extends Authenticatable
     public function getMainAddressAttribute()
     {
         $main = \App\Models\Address::where('user_id', $this->id)->where('is_main', true)->first();
-        return $main ? $main->full_address : $this->attributes['address'];
+        return $main ? $main->full_address : null;
     }
 
     /**
