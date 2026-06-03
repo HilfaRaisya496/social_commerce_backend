@@ -86,8 +86,8 @@ class OrderService
      */
     public function updateOrderStatus(Order $order, string $newStatus, int $userId): void
     {
-        $isSeller = ($order->seller_id === $userId);
-        $isBuyer = ($order->buyer_id === $userId);
+        $isSeller = ($order->seller_id == $userId);
+        $isBuyer = ($order->buyer_id == $userId);
 
         if (!$isSeller && !$isBuyer) {
             throw new Exception('Akses ditolak', 403);
