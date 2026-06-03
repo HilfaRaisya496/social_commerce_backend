@@ -28,11 +28,17 @@ class User extends Authenticatable
         'google_id'
     ];
 
-    protected $appends = ['avatar'];
+    protected $appends = ['avatar', 'main_address'];
 
     public function getAvatarAttribute()
     {
         return $this->profile_image;
+    }
+
+    public function getMainAddressAttribute()
+    {
+        $main = \App\Models\Address::where('user_id', $this->id)->where('is_main', true)->first();
+        return $main ? $main->full_address : $this->attributes['address'];
     }
 
     /**
