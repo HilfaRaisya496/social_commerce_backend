@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Contracts\Encryption\DecryptException;
 
 class Message extends Model
 {
@@ -23,6 +25,20 @@ class Message extends Model
         'sender_id' => 'integer',
         'receiver_id' => 'integer'
     ];
+
+    public function getMessageAttribute($value)
+    {
+        try {
+            return Crypt::decryptString($value);
+        } catch (DecryptException $e) {
+            return $value;
+        }
+    }
+
+    public function setMessageAttribute($value)
+    {
+        $this->attributes['message'] = Crypt::encryptString($value);
+    }
 
     public function sender()
     {
