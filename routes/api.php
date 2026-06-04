@@ -28,10 +28,12 @@ use App\Http\Controllers\Api\WithdrawalController;
 */
 
 // PUBLIC ROUTES
-Route::post('/register-buyer', [AuthController::class, 'registerBuyer']);
-Route::post('/register-seller', [AuthController::class, 'registerSeller']);
-Route::post('/login', [AuthController::class, 'login']);
-Route::post('/login/google', [AuthController::class, 'loginGoogle']);
+Route::middleware('throttle:10,1')->group(function () {
+    Route::post('/register-buyer', [AuthController::class, 'registerBuyer']);
+    Route::post('/register-seller', [AuthController::class, 'registerSeller']);
+    Route::post('/login', [AuthController::class, 'login']);
+    Route::post('/login/google', [AuthController::class, 'loginGoogle']);
+});
 Route::get('/products', [ProductController::class, 'index']);
 Route::get('/products/{id}', [ProductController::class, 'show']);
 Route::get('/products/{productId}/reviews', [ReviewController::class, 'productReviews']);

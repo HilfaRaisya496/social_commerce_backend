@@ -17,3 +17,8 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+
+# Log & temporary files (jangan di-commit)
+migrate_status.txt
+migration_error.txt
+*.log.txt

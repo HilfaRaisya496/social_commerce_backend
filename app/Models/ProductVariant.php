@@ -1,11 +1,5 @@
 <?php
 
-namespace App\Models;
-
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
-
-class ProductVariant extends Model
-{
-    use HasFactory;
-}
+// File ini tidak lagi digunakan dan dapat dihapus.
+// Model ProductVariant tidak pernah di-refer dari controller, service, atau migrasi manapun.
+// Fitur varian produk belum diimplementasikan. Hapus file ini secara manual jika diperlukan.

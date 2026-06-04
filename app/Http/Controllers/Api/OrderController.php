@@ -113,39 +113,6 @@ class OrderController extends Controller
     }
 
     /**
-     * Memperbarui status transaksi setelah admin menyetujui
-     */
-    public function updateTransactionStatus(Request $request, $id)
-    {
-        // Fitur ini hanya untuk ADMIN
-        if (auth()->user()->role !== 'admin') {
-            return response()->json(['message' => 'Akses ditolak'], 403);
-        }
-
-        $request->validate([
-            'payment_status' => 'required|in:pending,paid,failed'
-        ]);
-
-        $order = Order::with('transaction')->findOrFail($id);
-
-        if (!$order->transaction) {
-            return response()->json(['message' => 'Transaksi tidak ditemukan'], 404);
-        }
-
-        $order->transaction->payment_status = $request->payment_status;
-        $order->transaction->save();
-
-        if ($request->payment_status === 'paid') {
-            $order->status = 'processed';
-            $order->save();
-        }
-
-        return response()->json([
-            'message' => 'Status transaksi berhasil diperbarui'
-        ]);
-    }
-
-    /**
      * Unggah bukti bayar
      */
     public function uploadPaymentProof(Request $request, $id)

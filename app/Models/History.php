@@ -1,11 +1,5 @@
 <?php
 
-namespace App\Models;
-
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
-
-class History extends Model
-{
-    use HasFactory;
-}
+// File ini tidak lagi digunakan dan dapat dihapus.
+// Model History tidak pernah di-refer dari controller, service, atau migrasi manapun.
+// Hapus file ini secara manual jika diperlukan.

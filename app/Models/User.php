@@ -24,7 +24,8 @@ class User extends Authenticatable
         'phone',
         'role',
         'profile_image',
-        'google_id'
+        'google_id',
+        'balance',
     ];
 
     protected $appends = ['avatar', 'main_address'];

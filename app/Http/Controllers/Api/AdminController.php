@@ -112,7 +112,6 @@ class AdminController extends Controller
         $totalBuyers = User::where('role', 'buyer')->count();
         $totalProducts = Product::count();
         $totalOrders = Order::count();
-        $totalTransactions = Order::count();
         $totalSellers = User::where('role', 'seller')->count();
 
         $totalRevenue = Order::where('status', 'completed')
@@ -215,7 +214,7 @@ class AdminController extends Controller
             'total_products' => $totalProducts,
             'out_of_stock_products' => $outOfStock,
             'total_orders' => $totalOrders,
-            'total_transactions' => $totalTransactions,
+            'total_transactions' => $totalOrders,
             'total_revenue' => $totalRevenue,
             'growth' => round($growth, 1),
             'chart_data' => [

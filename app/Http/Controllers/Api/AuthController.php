@@ -90,7 +90,9 @@ class AuthController extends Controller
                 'name' => $request->name,
                 'email' => $request->email,
                 'google_id' => $request->google_id,
-                'role' => 'seller', // Default as seller for social login (Testing)
+                // Default role seller karena Google Login hanya tersedia di web frontend
+                // yang diperuntukkan untuk seller. Mobile app (buyer) tidak memiliki fitur ini.
+                'role' => 'seller',
                 'profile_image' => $request->avatar
             ]);
         } else {
